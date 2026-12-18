@@ -1,0 +1,16 @@
+library(shiny)
+args <- commandArgs(trailingOnly=TRUE)
+if(length(args)) source(file.path(normalizePath(args[[1]],mustWork=TRUE),'R/table-editor.R')) else {
+  library(moreShinyWidgets);.te_issues <- getFromNamespace('.te_issues','moreShinyWidgets')
+}
+issues <- data.frame(row=c(0,1),col=c(1,0),severity=c('error','warning'),message=c('Bad number','Check value'),icon=c(TRUE,FALSE))
+parsed <- .te_issues(issues)
+stopifnot(length(parsed)==2,parsed[[1]]$row==0,parsed[[2]]$icon==FALSE,length(.te_issues(NULL))==0)
+stopifnot(inherits(tryCatch(.te_issues(list(list(row=-1,col=0,severity='error',message='bad'))),error=identity),'error'))
+stopifnot(inherits(tryCatch(.te_issues(c(parsed,parsed[1])),error=identity),'error'))
+stopifnot(inherits(tryCatch(.te_issues(list(list(row=0,col=0,severity='info',message='bad'))),error=identity),'error'))
+stopifnot(inherits(tryCatch(.te_issues(rep(parsed[1],10001)),error=identity),'error'))
+sent <- NULL;session <- list(ns=function(id)paste0('module-',id),sendCustomMessage=function(type,message){sent <<- list(type=type,message=message)})
+updateTableIssues('table',issues,session);stopifnot(sent$type=='msw-table',sent$message$id=='module-table',sent$message$action=='issues')
+updateTableIssues('table',NULL,session);stopifnot(length(sent$message$issues)==0)
+cat('Cell issue specifications, capacity, malformed/duplicate rejection, namespacing and clearing passed\n')

@@ -1,0 +1,10 @@
+dependencies:
+  - name: bootstrap-icons
+    version: 1.13.1
+    src: htmlwidgets/lib/bootstrap-icons
+    stylesheet: bootstrap-icons.css
+  - name: wunderbaum
+    version: 0.14.1
+    src: htmlwidgets/lib/wunderbaum
+    script: wunderbaum.umd.min.js
+    stylesheet: wunderbaum.css

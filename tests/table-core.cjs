@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const {parse, readTSV, writeTSV, Cache} = require('../inst/www/table-core.js');
+for (const [value, column, expected] of [['1.2e3',{type:'number'},1200],['-4',{type:'integer'},-4],['TRUE',{type:'boolean'},true],['2024-02-29',{type:'date'},'2024-02-29'],['',{type:'number'},null]]) assert.equal(parse(value,column),expected);
+for (const [value,column] of [['1x',{type:'number'}],['2147483648',{type:'integer'}],['2023-02-29',{type:'date'}],['',{required:true}],['4',{type:'number',max:3}],['x',{choices:['a','b']}],['abc',{pattern:'^[0-9]+$'}]]) assert.throws(()=>parse(value,column));
+assert.equal(parse('1.0000000000000011', {type:'number'}), 1.0000000000000011);
+assert.equal(parse('true', {type:'boolean', choices:['TRUE','FALSE']}), true);
+assert.equal(parse('1', {type:'boolean', choices:['true','false']}), true);
+const rows = [['a\tb','c\nd','"quoted"'],['',null,'end']];
+assert.deepEqual(readTSV(writeTSV(rows)),[['a\tb','c\nd','"quoted"'],['','','end']]);
+assert.deepEqual(readTSV('a\tb\r\nc\td\r\n'),[['a','b'],['c','d']]);
+assert.throws(()=>readTSV('"unfinished'));
+const cache = new Cache(2); cache.set(0,[0]);cache.set(1,[1]);cache.get(0);cache.set(2,[2]);assert.equal(cache.get(1),undefined);assert.equal(cache.pages.size,2);
+console.log('Typed parsing, quoted clipboard and LRU tests passed');

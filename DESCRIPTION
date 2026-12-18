@@ -1,0 +1,22 @@
+Package: moreShinyWidgets
+Title: Additional Composable User Interface Widgets for Shiny
+Version: 0.1.0
+Authors@R: person("Matt", role = c("aut", "cre"), email = "matt@example.com")
+Description: Composable toolbars, accessible icon buttons, flexible spacers,
+    dropdown menus and search inputs using standard Shiny bindings and configurable Bootstrap
+    utility classes, and a Wunderbaum tree and treegrid with reactive state,
+    server updates and lazy loading, plus a virtual spreadsheet editor with
+    typed validation, clipboard batches and bounded history and caching. Appearance is controlled by the consuming
+    application.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: shiny, htmltools, htmlwidgets, utils, jsonlite
+Suggests: bsicons, bslib
+Author: Matt [aut, cre]
+Maintainer: Matt <matt@example.com>
+
+
+
+
+
